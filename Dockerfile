@@ -1,4 +1,4 @@
-FROM php:8.4.27-apache
+FROM php:8.4.29-apache
 
 # Install system dependencies: libpng for gd, unzip for composer
 RUN apt-get update && apt-get install -y --no-install-recommends \
