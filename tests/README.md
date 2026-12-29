@@ -1,7 +1,7 @@
 # Laravel app regression tests
 
-The PHPUnit suite of the bitlitas.lt Laravel app (Laravel 13.40.0 on PHP
-8.4.27). It runs in one throwaway container with no network, built from
+The PHPUnit suite of the bitlitas.lt Laravel app (Laravel 13.40.0 on the
+PHP of the production image). It runs in one throwaway container with no network, built from
 the production image. Inside that container it starts three things:
 
 - MySQL 5.7.44, the server of the `bitlitas-mysql` service, with the schema
@@ -153,7 +153,7 @@ file, without the pin:
 | Id | Home test | What was wrong | The fix |
 |---|---|---|---|
 | `display-errors` | `PhpRuntimeTest::testPhpShowsNoErrorsToVisitors` | The image had no `php.ini`, so PHP ran with `display_errors` On | The Dockerfile installs `php.ini-production` |
-| `expose-php` | `ProtectionTest::testAnswersDoNotNamePhp`, `PhpRuntimeTest::testPhpNamesNoVersion` | Every answer carried `X-Powered-By: PHP/8.4.27` | `expose_php = Off` in that `php.ini` |
+| `expose-php` | `ProtectionTest::testAnswersDoNotNamePhp`, `PhpRuntimeTest::testPhpNamesNoVersion` | Every answer carried an `X-Powered-By` header naming PHP and its version | `expose_php = Off` in that `php.ini` |
 | `debug-by-default` | `ConfigTest::testDebugStaysOffWithoutAppDebug` | `config/app.php` turned debug mode on whenever `APP_DEBUG` was missing | `'debug' => env('APP_DEBUG', false)` |
 | `session-cookie-secure` | `ConfigTest::testSessionCookiesWouldBeSecure`, `ProtectionTest::testSiteSetsNoCookie` | The session and XSRF cookies were not Secure | `config/session.php` makes a session's cookies Secure unless `SESSION_SECURE_COOKIE` says otherwise; the site now sets none |
 | `account-routes` | `RouteInventoryTest::testAccountRoutesAreNotFound` | The scaffold's `api/user` answered 401, and 500 with a token | `routes/api.php` has no routes |

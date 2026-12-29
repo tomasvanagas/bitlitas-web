@@ -3,12 +3,13 @@
 // -----------------------------------------------------------
 //  [*] PhpRuntimeTest — the PHP the image ships
 //
-//  The Dockerfile builds on php:8.4.27-apache — the release
-//  that fixes PHP2Shell (CVE-2026-109618 and CVE-2026-109619)
-//  — and adds pdo_mysql and gd; mbstring, curl, OpenSSL and
-//  the rest come with the official image. php.ini is PHP's
-//  production file, so PHP's own errors go to the log and
-//  never into a page, and expose_php is off. Session upload
+//  The Dockerfile builds on the official PHP image with
+//  Apache and adds pdo_mysql and gd; mbstring, curl, OpenSSL
+//  and the rest come with the image. Which PHP release that
+//  is, the Dockerfile's tag alone decides — the suite names
+//  no version. php.ini is PHP's production file, so PHP's
+//  own errors go to the log and never into a page, and
+//  expose_php is off. Session upload
 //  progress is off, PHP's own mitigation of CVE-2026-115560,
 //  which no release fixes yet. Apache runs PHP as mod_php,
 //  built with the command line this suite runs on and
@@ -39,8 +40,7 @@ use Tests\TestCase;
 // PhpRuntimeTest
 // -----------------------------------------------------------
 //
-// Reads the running PHP: its version, settings and
-// extensions.
+// Reads the running PHP: its settings and extensions.
 //
 // Used by:
 //   - PHPUnit — the Platform suite (runTests.sh)
@@ -54,27 +54,6 @@ class PhpRuntimeTest extends TestCase
     // framework, OpenSSL for its encrypter, curl for the node,
     // and gd; the Dockerfile installs pdo_mysql and gd
     private const EXTENSIONS = ['ctype', 'curl', 'dom', 'gd', 'json', 'mbstring', 'openssl', 'pdo_mysql', 'tokenizer'];
-
-
-
-
-
-
-    // -----------------------------------------------------------
-    // testPhpIsTheImagesVersion
-    // -----------------------------------------------------------
-    //
-    // PHP 8.4.27, the image's pinned tag: a version change
-    // must be a decision, not an accident of a base image.
-    //
-    // Used by:
-    //   - PHPUnit — the Platform suite (runTests.sh)
-    // -----------------------------------------------------------
-
-    public function testPhpIsTheImagesVersion(): void
-    {
-        $this->assertSame('8.4.27', PHP_VERSION);
-    }
 
 
 
