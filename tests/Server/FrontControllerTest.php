@@ -179,8 +179,6 @@ class FrontControllerTest extends ServerTestCase
             'the touch icon'     => ['/apple-touch-icon.png', 'image/png'],
             'the film, webm'     => ['/video/bitlitas.webm', 'video/webm'],
             'the film, mp4'      => ['/video/bitlitas.mp4', 'video/mp4'],
-            'the Linux wallet'   => ['/downloads/v1/bitlitas.tar.gz', 'application/x-gzip'],
-            'the Windows wallet' => ['/downloads/v1/bitlitas.exe', 'application/x-msdos-program'],
             'robots.txt'         => ['/robots.txt', 'text/plain'],
         ];
     }

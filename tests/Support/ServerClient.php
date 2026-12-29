@@ -89,7 +89,7 @@ class ServerClient
     // -----------------------------------------------------------
     //
     // A HEAD of the path: the headers of a GET without its
-    // body, for the large downloads.
+    // body, for the large films.
     //
     // Used by:
     //   - FrontControllerTest (Server/)

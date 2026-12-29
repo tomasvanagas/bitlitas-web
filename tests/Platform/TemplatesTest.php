@@ -8,13 +8,14 @@
 //  template compiles to valid PHP; every file of the site's
 //  own that the page links — its stylesheets, its scripts
 //  and the libraries under js/lib, its pictures, the
-//  background film, the two wallet downloads — ships in
-//  public/, and so does every file main.css imports or
-//  points to, the Open Sans web font included. The page
-//  loads nothing from another server but the one embed that
-//  cannot be copied, Facebook's page widget. The downloads
-//  are the 2018 v1.0.2 wallets: a tarball holding bitlitasd
-//  and the GUI wallet, and a Windows executable. The
+//  background film — ships in public/, and so does every
+//  file main.css imports or points to, the Open Sans web
+//  font included. The two wallet downloads are the
+//  exception: the page links them under /static, the path
+//  the endpoint hands to the bitlitas-web-static container,
+//  and the image carries no copy of them. The page loads
+//  nothing from another server but the one embed that
+//  cannot be copied, Facebook's page widget. The
 //  background film is muted, so a browser lets it start,
 //  and starts again when the back button brings the page
 //  back; every picture has an alt; the ring around the
@@ -29,7 +30,6 @@
 
 namespace Tests\Platform;
 
-use PharData;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use Tests\TestCase;
@@ -57,15 +57,13 @@ use Tests\TestCase;
 class TemplatesTest extends TestCase
 {
 
-    // Every file of the site's own the page links, as the
-    // templates write it; a new link must be added here
+    // Every file of public/ the page links, as the templates
+    // write it; a new link must be added here
     private const LINKED = [
         '/img/google-play-badge.png',
         'apple-touch-icon.png',
         'css/ie.css',
         'css/main.css?v=1.2',
-        'downloads/v1/bitlitas.exe',
-        'downloads/v1/bitlitas.tar.gz',
         'img/favicon/icon.ico',
         'img/linux.png',
         'img/logo.png',
@@ -79,6 +77,14 @@ class TemplatesTest extends TestCase
         'js/main.js?v=3',
         'video/bitlitas.mp4',
         'video/bitlitas.webm',
+    ];
+
+    // The files the page links under /static: the endpoint
+    // strips the prefix and hands the rest of the path to the
+    // bitlitas-web-static container, which holds the wallets
+    private const STATIC_LINKED = [
+        '/static/downloads/v1/bitlitas.exe',
+        '/static/downloads/v1/bitlitas.tar.gz',
     ];
 
     // The servers the page loads from besides its own:
@@ -127,9 +133,11 @@ class TemplatesTest extends TestCase
     // testFilesThePageLinksShip
     // -----------------------------------------------------------
     //
-    // The page links exactly the files of LINKED — every
-    // src and href that is no outside address and no page —
-    // and each of them is in public/.
+    // The page links exactly the files of LINKED and of
+    // STATIC_LINKED — every src and href that is no outside
+    // address and no page. Each file of LINKED is in public/;
+    // none of STATIC_LINKED is, with or without its prefix,
+    // since those come from the bitlitas-web-static container.
     //
     // Used by:
     //   - PHPUnit — the Platform suite (runTests.sh)
@@ -138,19 +146,32 @@ class TemplatesTest extends TestCase
     public function testFilesThePageLinksShip(): void
     {
         $linked = [];
+        $static = [];
         foreach ($this->views() as $path) {
             preg_match_all('/\b(?:src|href)=["\']([^"\']+)["\']/', file_get_contents($path), $matches);
             foreach ($matches[1] as $link) {
-                if (!preg_match('#^(https?:)?//|^/$|^\##', $link)) {
+                if (preg_match('#^(https?:)?//|^/$|^\##', $link)) {
+                    continue;
+                }
+                if (str_starts_with($link, '/static/')) {
+                    $static[] = $link;
+                } else {
                     $linked[] = $link;
                 }
             }
         }
         sort($linked);
+        sort($static);
 
         $this->assertSame(self::LINKED, array_values(array_unique($linked)));
         foreach (self::LINKED as $link) {
             $this->assertFileExists(public_path(ltrim(strtok($link, '?'), '/')));
+        }
+
+        $this->assertSame(self::STATIC_LINKED, array_values(array_unique($static)));
+        foreach (self::STATIC_LINKED as $link) {
+            $this->assertFileDoesNotExist(public_path(ltrim($link, '/')));
+            $this->assertFileDoesNotExist(public_path(substr($link, strlen('/static/'))));
         }
     }
 
@@ -276,35 +297,6 @@ class TemplatesTest extends TestCase
                 $this->assertDoesNotMatchRegularExpression('#^(https?:)?//#', $url, "$stylesheet loads $url");
             }
         }
-    }
-
-
-
-
-
-
-    // -----------------------------------------------------------
-    // testDownloadsAreTheWallets
-    // -----------------------------------------------------------
-    //
-    // The Linux download is a gzipped tarball holding the
-    // daemon and the GUI wallet; the Windows one is a PE
-    // executable.
-    //
-    // Used by:
-    //   - PHPUnit — the Platform suite (runTests.sh)
-    // -----------------------------------------------------------
-
-    public function testDownloadsAreTheWallets(): void
-    {
-        $names = [];
-        foreach (new RecursiveIteratorIterator(new PharData(public_path('downloads/v1/bitlitas.tar.gz'))) as $entry) {
-            $names[] = $entry->getFilename();
-        }
-
-        $this->assertContains('bitlitasd', $names);
-        $this->assertContains('bitlitas-wallet-gui', $names);
-        $this->assertSame('MZ', file_get_contents(public_path('downloads/v1/bitlitas.exe'), false, null, 0, 2));
     }
 
 

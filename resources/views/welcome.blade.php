@@ -25,10 +25,10 @@
                         </div>
                     </div>
                     <div class="mb-15">
-                        <a class="btn btn-prepend" href="downloads/v1/bitlitas.tar.gz">
+                        <a class="btn btn-prepend" href="/static/downloads/v1/bitlitas.tar.gz">
                             <img src="img/linux.png" alt=""> Linux versija
                         </a>
-                        <a class="btn btn-prepend" href="downloads/v1/bitlitas.exe">
+                        <a class="btn btn-prepend" href="/static/downloads/v1/bitlitas.exe">
                             <img src="img/windows.png" alt=""> Windows versija
                         </a>
                     </div>

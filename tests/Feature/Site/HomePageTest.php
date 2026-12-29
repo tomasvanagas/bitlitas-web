@@ -439,9 +439,10 @@ class HomePageTest extends FeatureTestCase
     // testPageOffersTheWalletsAndTheCommunity
     // -----------------------------------------------------------
     //
-    // The Linux and Windows wallets of v1.0.2, the Android app
-    // on Google Play, the GitHub organisation, the Discord
-    // invite, and the footer's menu.
+    // The Linux and Windows wallets of v1.0.2, linked under
+    // /static where the bitlitas-web-static container serves
+    // them, the Android app on Google Play, the GitHub
+    // organisation, the Discord invite, and the footer's menu.
     //
     // Used by:
     //   - PHPUnit — the Feature suite (runTests.sh)
@@ -451,8 +452,8 @@ class HomePageTest extends FeatureTestCase
     {
         $response = $this->pageWith([]);
 
-        $response->assertSee('<a class="btn btn-prepend" href="downloads/v1/bitlitas.tar.gz">', false);
-        $response->assertSee('<a class="btn btn-prepend" href="downloads/v1/bitlitas.exe">', false);
+        $response->assertSee('<a class="btn btn-prepend" href="/static/downloads/v1/bitlitas.tar.gz">', false);
+        $response->assertSee('<a class="btn btn-prepend" href="/static/downloads/v1/bitlitas.exe">', false);
         $response->assertSee('v1.0.2', false);
         $response->assertSee('href="https://play.google.com/store/apps/details?id=com.litas.ltlwallet"', false);
         $response->assertSee('href="https://github.com/bitlitas/"', false);

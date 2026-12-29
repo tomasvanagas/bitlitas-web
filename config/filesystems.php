@@ -5,8 +5,9 @@
 //
 //  The scaffold's disks: storage/app on the local disk, a
 //  public one under storage/app/public, and an S3 bucket.
-//  The app stores no files through them — the downloads and
-//  pictures are plain files of public/, served by Apache.
+//  The app stores no files through them — the pictures are
+//  plain files of public/, served by Apache, and the wallet
+//  downloads are files of the bitlitas-web-static container.
 //
 //  Used by:
 //    - Laravel's configuration — read as
