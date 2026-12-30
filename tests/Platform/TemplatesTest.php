@@ -10,7 +10,7 @@
 //  and the libraries under js/lib, its pictures, the
 //  background film — ships in public/, and so does every
 //  file main.css imports or points to, the Open Sans web
-//  font included. The two wallet downloads are the
+//  font included. The three wallet downloads are the
 //  exception: the page links them under /static, the path
 //  the endpoint hands to the bitlitas-web-static container,
 //  and the image carries no copy of them. The page loads
@@ -63,10 +63,11 @@ class TemplatesTest extends TestCase
         '/img/google-play-badge.png',
         'apple-touch-icon.png',
         'css/ie.css',
-        'css/main.css?v=1.2',
+        'css/main.css?v=1.5',
         'img/favicon/icon.ico',
         'img/linux.png',
         'img/logo.png',
+        'img/macos.png',
         'img/paypal.png',
         'img/phone.png',
         'img/programoje.png',
@@ -83,8 +84,9 @@ class TemplatesTest extends TestCase
     // strips the prefix and hands the rest of the path to the
     // bitlitas-web-static container, which holds the wallets
     private const STATIC_LINKED = [
-        '/static/downloads/v1/bitlitas.exe',
-        '/static/downloads/v1/bitlitas.tar.gz',
+        '/static/downloads/v2.0/bitlitas-gui-mac-x64.zip',
+        '/static/downloads/v2.0/linux.zip',
+        '/static/downloads/v2.0/windows.zip',
     ];
 
     // The servers the page loads from besides its own:

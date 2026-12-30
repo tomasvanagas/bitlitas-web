@@ -9,7 +9,7 @@
 
     <title>BitLitas - Lietuviška kriptovaliuta</title>
 
-    <link rel=stylesheet href="css/main.css?v=1.2">
+    <link rel=stylesheet href="css/main.css?v=1.5">
     <!--[if lte IE 8]>
     <link rel=stylesheet href="css/ie.css">
     <![endif]-->

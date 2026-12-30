@@ -96,7 +96,7 @@ Five files outside `tests/` belong to the suite:
   (`public/js/lib`) and the Open Sans web font (`public/fonts`) included.
   Only the one embed that cannot be copied stays outside the suite:
   Facebook's page widget. `TemplatesTest` fails if the page loads anything
-  else from another server. The two wallet downloads are no files of this
+  else from another server. The three wallet downloads are no files of this
   image: the page links them under `/static`, which the endpoint hands to
   the `bitlitas-web-static` container, and the suite checks the links, not
   the files.

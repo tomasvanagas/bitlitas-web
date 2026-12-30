@@ -12,7 +12,7 @@
 //  kH/s or MH/s, the difficulty grouped in thousands, and
 //  the last stored block's height and reward in LIT; on a
 //  database that holds none of them yet the page shows
-//  zeros. Around them the page offers the two wallet
+//  zeros. Around them the page offers the three wallet
 //  downloads, the Android app and the community links, and
 //  it describes itself, in Lithuanian, as the first
 //  Lithuanian cryptocurrency. The hint arrow at the foot of
@@ -439,9 +439,9 @@ class HomePageTest extends FeatureTestCase
     // testPageOffersTheWalletsAndTheCommunity
     // -----------------------------------------------------------
     //
-    // The Linux and Windows wallets of v1.0.2, linked under
-    // /static where the bitlitas-web-static container serves
-    // them, the Android app on Google Play, the GitHub
+    // The Linux, Windows and macOS wallets of v2.0, linked
+    // under /static where the bitlitas-web-static container
+    // serves them, the Android app on Google Play, the GitHub
     // organisation, the Discord invite, and the footer's menu.
     //
     // Used by:
@@ -452,9 +452,10 @@ class HomePageTest extends FeatureTestCase
     {
         $response = $this->pageWith([]);
 
-        $response->assertSee('<a class="btn btn-prepend" href="/static/downloads/v1/bitlitas.tar.gz">', false);
-        $response->assertSee('<a class="btn btn-prepend" href="/static/downloads/v1/bitlitas.exe">', false);
-        $response->assertSee('v1.0.2', false);
+        $response->assertSee('<a class="btn btn-prepend" href="/static/downloads/v2.0/linux.zip">', false);
+        $response->assertSee('<a class="btn btn-prepend" href="/static/downloads/v2.0/windows.zip">', false);
+        $response->assertSee('<a class="btn btn-prepend" href="/static/downloads/v2.0/bitlitas-gui-mac-x64.zip">', false);
+        $response->assertSee('v2.0', false);
         $response->assertSee('href="https://play.google.com/store/apps/details?id=com.litas.ltlwallet"', false);
         $response->assertSee('href="https://github.com/bitlitas/"', false);
         $response->assertSee('href="https://discordapp.com/invite/mfmyGe6"', false);

@@ -513,7 +513,7 @@ input.text:focus {
 	background: #fff;
 	color: #2a2a2a;
 	cursor: pointer;
-	padding: 17px 20px;
+	padding: 9px 14px;
 	position: relative;
 	z-index: 2;
 	-webkit-tap-highlight-color: rgba(0,0,0,0);
@@ -523,11 +523,19 @@ input.text:focus {
 	color: #499149;
 }
 
+/* the platform icon before a button's label */
+.btn img {
+	width: 20px;
+	height: 20px;
+	margin-right: 8px;
+	vertical-align: middle;
+}
+
 @media ( min-width: 768px ) {
 	.btn {
-		font-size: .909rem;
-		padding: 25px 50px;
-		padding: 1.136rem 1.364rem;
+		font-size: .727rem;
+		padding: 10px 16px;
+		padding: .5rem .8rem;
 		text-align: center;
 	}
 
@@ -543,7 +551,18 @@ input.text:focus {
 
 /* PREPENDED first */
 .btn-prepend {
-	text-align: left;
+	text-align: center;
+}
+
+/* icon and label as one group, centred in the button both ways;
+   browsers without flexbox keep the inline-block above */
+.btn.btn-prepend {
+	display: -webkit-inline-flex;
+	display: inline-flex;
+	-webkit-align-items: center;
+	align-items: center;
+	-webkit-justify-content: center;
+	justify-content: center;
 }
 
 /* item that is prepended */
@@ -559,11 +578,6 @@ input.text:focus {
 
 @media ( min-width: 768px ) {
 	
-	.btn-prepend {
-		padding-left: 30px;
-		text-align: left;
-	}
-	
 	.btn-prepend .prepended {
 		width: 50px;
 	}
@@ -571,9 +585,6 @@ input.text:focus {
 }
 
 @media ( min-width: 1200px ) {
-	.btn-prepend {
-		padding-left: 30px;
-	}
 	
 	.btn-prepend .prepended {
 		width: 60px;
@@ -582,10 +593,6 @@ input.text:focus {
 }
 
 @media ( min-width: 1350px ) {
-	.btn-prepend {
-		padding-left: 72px;
-		padding-left: 3.318rem;
-	}
 	
 	.btn-prepend .prepended {
 		width: 67px;
@@ -944,15 +951,7 @@ input.text:focus {
 
 	.level-hero.hero-home .btn {
 		min-width: 153px;
-		text-align: left;
-	}
-
-}
-
-@media ( min-width: 1350px ) {
-
-	.level-hero .btn {
-		min-width: 200px;
+		text-align: center;
 	}
 
 }
@@ -1078,7 +1077,6 @@ input.text:focus {
 ( min-width: 768px ) and ( min-height: 510px ), ( min-width: 992px ) {
 	
 	.hero-home .btn-prepend  + .btn-prepend  {
-		display: inline-block;
 		margin-left: 4px;
 		max-width: none;
 	}
@@ -1089,7 +1087,6 @@ input.text:focus {
 @media (min-width: 768px ) and ( min-height: 510px ) {
 
 	.hero-home .btn-prepend  + .btn-prepend  {
-		display: inline-block;
 		margin-left: .727rem;
 		max-width: none;
 	}

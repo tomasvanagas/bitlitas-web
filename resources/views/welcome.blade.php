@@ -25,15 +25,18 @@
                         </div>
                     </div>
                     <div class="mb-15">
-                        <a class="btn btn-prepend" href="/static/downloads/v1/bitlitas.tar.gz">
-                            <img src="img/linux.png" alt=""> Linux versija
+                        <a class="btn btn-prepend" href="/static/downloads/v2.0/linux.zip">
+                            <img src="img/linux.png" alt="">Linux
                         </a>
-                        <a class="btn btn-prepend" href="/static/downloads/v1/bitlitas.exe">
-                            <img src="img/windows.png" alt=""> Windows versija
+                        <a class="btn btn-prepend" href="/static/downloads/v2.0/windows.zip">
+                            <img src="img/windows.png" alt="">Windows
+                        </a>
+                        <a class="btn btn-prepend" href="/static/downloads/v2.0/bitlitas-gui-mac-x64.zip">
+                            <img src="img/macos.png" alt="">MacOS
                         </a>
                     </div>
                     <div>
-                        v1.0.2
+                        v2.0
                     </div>
                 </div>
             </div>
